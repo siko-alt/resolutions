@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tracker de bonnes résolutions gratuit – Suivi d'habitudes 2027</title>
+<meta name="description" content="Écris tes bonnes résolutions 2027 et coche-les chaque jour, comme dans un cahier. Garde ta série et partage ta liste. Gratuit, sans inscription, tes données restent sur ton appareil.">
+<meta property="og:title" content="Mes bonnes résolutions 2027">
+<meta property="og:description" content="Écris tes résolutions et coche-les chaque jour. Gratuit, sans inscription.">
+<meta property="og:type" content="website">
+<meta name="robots" content="index, follow">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23fdfdf8'/><path d='M0 25h100M0 50h100M0 75h100' stroke='%239dbbe3' stroke-width='3'/><path d='M22 0v100' stroke='%23e0676a' stroke-width='4'/><path d='M38 52l14 16 30-38' fill='none' stroke='%231f3d99' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bureau:#dfe6f1; --bureau-fonce:#c9d4e6; --nuit:#16234d;
+    --papier:#fdfdf8; --ligne:#d6e2f3; --ligne-forte:#9dbbe3; --marge-couleur:#e0676a;
+    --stylo:#1f3d99; --crayon:#6b6f7a; --surligneur:rgba(255,235,59,.6); --rouge:#c62828;
+    --marge:44px; --pas:32px; --large:1080px;
+    --main:"Public Sans", system-ui, sans-serif;
+    --texte:"Public Sans", system-ui, sans-serif;
+  }
+  @media (min-width:700px){ :root{ --marge:76px; } }
+  *{box-sizing:border-box}
+  html{background:var(--bureau);scroll-behavior:smooth}
+  body{margin:0;color:#1d2233;font-family:var(--texte);font-size:16px;line-height:1.55;background:var(--bureau)}
+  .conteneur{max-width:var(--large);margin:0 auto;padding:0 22px}
+  a{color:inherit}
+  button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--rouge);outline-offset:2px}
+
+  /* ---------- navigation ---------- */
+  .nav{background:var(--papier);border-bottom:1px solid var(--bureau-fonce)}
+  .nav .conteneur{display:flex;align-items:center;justify-content:space-between;gap:16px;height:66px}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--main);font-weight:800;font-size:1.15rem;letter-spacing:-.01em;color:var(--stylo);line-height:1}
+  .logo svg{width:28px;height:28px;flex-shrink:0}
+  .nav-liens{display:flex;align-items:center;gap:22px;font-weight:600;font-size:.95rem}
+  .nav-liens a{text-decoration:none}
+  .nav-liens a:not(.btn):hover{text-decoration:underline;text-underline-offset:4px}
+  @media (max-width:640px){ .nav-liens .secondaire{display:none} }
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;font:inherit;font-weight:600;background:var(--stylo);color:#fff;
+    border:1.5px solid var(--stylo);border-radius:4px;padding:0 16px;height:38px;cursor:pointer;text-decoration:none}
+  .btn:hover{background:#162c70;border-color:#162c70}
+  .btn.second{background:transparent;color:var(--stylo)}
+  .btn.second:hover{background:rgba(31,61,153,.07)}
+  .btn.grand{height:50px;padding:0 26px;font-size:1.08rem}
+
+  /* ---------- accueil ---------- */
+  .hero{padding:64px 0 60px}
+  .hero .conteneur{display:grid;grid-template-columns:1.1fr .9fr;gap:52px;align-items:center}
+  .hero h1{font-weight:800;font-size:clamp(2.2rem,5.2vw,3.6rem);line-height:1.06;letter-spacing:-.025em;margin:0 0 18px;color:var(--nuit)}
+  .hero p{font-size:1.15rem;max-width:30em;margin:0 0 28px}
+  .hero .sous{font-size:.95rem;margin:14px 0 0;color:#4a5370}
+  .apercu-cahier{
+    background-color:var(--papier);border-radius:3px;padding:20px 18px 24px calc(var(--marge) + 14px);transform:rotate(2deg);
+    box-shadow:0 22px 40px -24px rgba(22,35,77,.55);line-height:var(--pas);
+    background-image:linear-gradient(90deg,transparent calc(var(--marge) - 1px),var(--marge-couleur) calc(var(--marge) - 1px),var(--marge-couleur) calc(var(--marge) + 1px),transparent calc(var(--marge) + 1px)),
+      linear-gradient(var(--ligne-forte) 1px,transparent 1px),linear-gradient(var(--ligne) 1px,transparent 1px),linear-gradient(90deg,var(--ligne) 1px,transparent 1px);
+    background-size:100% 100%,100% var(--pas),100% calc(var(--pas)/4),var(--pas) 100%;
+    background-position:0 0,0 0,0 0,var(--marge) 0}
+  .apercu-cahier .t{font-family:var(--main);font-weight:800;color:var(--stylo);font-size:1.35rem;line-height:calc(var(--pas)*1.5);margin:0}
+  .apercu-cahier .l{display:flex;align-items:center;gap:12px;font-family:var(--main);font-weight:600;color:var(--stylo);font-size:1.05rem;height:calc(var(--pas)*1.25)}
+  .mini{width:24px;height:24px;border:2px solid var(--stylo);border-radius:255px 10px 225px 10px/10px 225px 10px 255px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .mini svg{width:80%;height:80%}
+  .mini path{fill:none;stroke:var(--stylo);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+  .apercu-cahier .s{font-family:var(--main);font-weight:700;color:var(--rouge);font-size:.92rem;margin:6px 0 0}
+  @media (max-width:860px){
+    .hero{padding:40px 0 36px}
+    .hero .conteneur{grid-template-columns:1fr;gap:30px}
+    .apercu-cahier{max-width:380px;transform:rotate(1.5deg)}
+  }
+
+  /* ---------- sections ---------- */
+  section.bloc{padding:56px 0}
+  .titre-section{font-weight:800;font-size:clamp(1.7rem,3.6vw,2.3rem);letter-spacing:-.02em;margin:0 0 26px;line-height:1.15;color:var(--nuit)}
+  .etapes{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;counter-reset:e}
+  .etapes li{counter-increment:e;border-top:3px solid var(--nuit);padding-top:14px}
+  .etapes li::before{content:counter(e);font-family:var(--main);font-weight:800;font-size:2.1rem;line-height:1;color:var(--stylo);display:block;margin-bottom:6px}
+  .etapes h3{margin:0 0 4px;font-size:1.12rem;color:var(--nuit)}
+  .etapes p{margin:0}
+  @media (max-width:760px){ .etapes{grid-template-columns:1fr;gap:22px} }
+
+  /* ---------- le cahier (outil) ---------- */
+  .outil{background:var(--bureau-fonce);padding:56px 0 64px}
+  .outil .conteneur{max-width:800px}
+  .cahier{
+    color:#23252b;line-height:var(--pas);border-radius:3px;box-shadow:0 22px 40px -24px rgba(22,35,77,.55);
+    padding:var(--pas) 22px calc(var(--pas) * 2) calc(var(--marge) + 16px);
+    background-color:var(--papier);
+    background-image:linear-gradient(90deg,transparent calc(var(--marge) - 1px),var(--marge-couleur) calc(var(--marge) - 1px),var(--marge-couleur) calc(var(--marge) + 1px),transparent calc(var(--marge) + 1px)),
+      linear-gradient(var(--ligne-forte) 1px,transparent 1px),linear-gradient(var(--ligne) 1px,transparent 1px),linear-gradient(90deg,var(--ligne) 1px,transparent 1px);
+    background-size:100% 100%,100% var(--pas),100% calc(var(--pas)/4),var(--pas) 100%;
+    background-position:0 0,0 0,0 0,var(--marge) 0}
+  .date{font-family:var(--main);font-weight:600;color:var(--stylo);text-align:right;margin:0;font-size:.95rem}
+  .cahier h2{font-family:var(--main);font-weight:800;letter-spacing:-.02em;color:var(--stylo);font-size:1.9rem;line-height:calc(var(--pas) * 2);margin:0}
+  .souligne{background:linear-gradient(transparent 62%,var(--surligneur) 62%,var(--surligneur) 92%,transparent 92%)}
+  .compte{color:var(--crayon);margin:0}
+  .note-prof{font-family:var(--main);font-weight:600;color:var(--rouge);margin:0}
+  .cahier h3{font-family:var(--texte);font-weight:600;font-size:1rem;margin:var(--pas) 0 0}
+
+  .liste{list-style:none;padding:0;margin:0}
+  .res{margin:0 0 var(--pas)}
+  .res-ligne{display:flex;align-items:center;gap:12px;min-height:calc(var(--pas) * 2)}
+  .res-nom{flex:1;min-width:0;font-family:var(--main);font-weight:700;color:var(--stylo);font-size:1.18rem;line-height:var(--pas);overflow-wrap:anywhere}
+  .case{--t:44px;width:var(--t);height:var(--t);flex-shrink:0;padding:0;cursor:pointer;background:transparent;
+    border:2.5px solid var(--stylo);border-radius:255px 12px 225px 12px / 12px 225px 12px 255px;
+    display:flex;align-items:center;justify-content:center;color:var(--stylo)}
+  .case svg{width:78%;height:78%;overflow:visible}
+  .case path{fill:none;stroke:currentColor;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60}
+  .case.cochee path{stroke-dashoffset:0}
+  .case.anim path{transition:stroke-dashoffset .35s ease-out}
+  .case:hover{background:rgba(31,61,153,.06)}
+  .semaine{display:grid;grid-template-columns:repeat(7,36px);gap:6px 10px;margin-top:2px}
+  .jour{display:flex;flex-direction:column;align-items:center;line-height:16px}
+  .jour small{font-size:.72rem;color:var(--crayon);height:16px}
+  .jour .case{--t:30px;border-width:2px}
+  .jour .case path{stroke-width:5}
+  .jour.auj .case{background:var(--surligneur)}
+  .jour .case:disabled{opacity:.3;cursor:default;background:transparent}
+  .res-info{color:var(--crayon);font-size:.9rem;margin:2px 0 0;display:flex;gap:6px 16px;flex-wrap:wrap;align-items:baseline}
+  .serie{font-family:var(--main);font-weight:600;color:var(--rouge)}
+  .rayer{background:none;border:none;padding:0;font:inherit;color:var(--crayon);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+  .rayer.confirmer{color:var(--rouge);font-weight:600}
+  .vide{font-family:var(--main);color:var(--crayon);font-size:1.05rem;margin:0}
+
+  .ajout{margin-top:var(--pas)}
+  .ajout input[type=text]{width:100%;font-family:var(--main);font-weight:600;font-size:1.18rem;color:var(--stylo);background:transparent;border:none;
+    border-bottom:2px dashed var(--ligne-forte);padding:0;height:calc(var(--pas) * 1.5);line-height:var(--pas)}
+  .ajout input[type=text]::placeholder{color:#9aa3b5}
+  .ajout input[type=text]:focus{outline:none;border-bottom:2px solid var(--stylo)}
+  .ajout-bas{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:8px}
+  select{font:inherit;color:#23252b;background:var(--papier);border:1.5px solid var(--ligne-forte);border-radius:4px;padding:4px 8px;height:38px}
+  .idees{color:var(--crayon);margin:var(--pas) 0 0;line-height:var(--pas)}
+  .idees button{background:none;border:none;padding:0;font-family:var(--main);font-size:.95rem;color:var(--crayon);cursor:pointer;text-decoration:underline dotted;text-underline-offset:4px}
+  .idees button:hover{color:var(--stylo)}
+
+  .sous-cahier{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-top:22px}
+  .outils{display:flex;gap:10px;flex-wrap:wrap}
+  .petit{color:#4a5370;font-size:.9rem;margin:10px 0 0;max-width:34em}
+
+  /* ---------- FAQ ---------- */
+  .faq-grille{display:grid;grid-template-columns:1fr 1fr;gap:26px 44px}
+  .faq-grille h3{font-size:1.05rem;margin:0 0 4px;color:var(--nuit)}
+  .faq-grille p{margin:0}
+  @media (max-width:760px){ .faq-grille{grid-template-columns:1fr} }
+
+  /* ---------- pied de page ---------- */
+  .pied{background:var(--nuit);color:#d5dcef;padding:40px 0 34px;font-size:.95rem}
+  .pied .conteneur{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}
+  .pied .logo{color:#fff;margin-bottom:8px}
+  .pied p{margin:0;max-width:26em}
+  .pied h4{margin:0 0 6px;font-size:.95rem;color:#fff}
+  .pied ul{list-style:none;padding:0;margin:0}
+  .pied li{margin:4px 0}
+  .pied a{color:#d5dcef}
+  .pied a:hover{color:#fff}
+
+  .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,120px);background:var(--stylo);color:#fff;
+    padding:8px 16px;border-radius:4px;transition:transform .25s;font-weight:600;visibility:hidden;z-index:20}
+  .toast.visible{transform:translate(-50%,0);visibility:visible}
+  .apercu{position:fixed;inset:0;background:rgba(20,24,40,.7);z-index:30;display:flex;align-items:center;justify-content:center;padding:16px}
+  .apercu-boite{background:#fff;border-radius:6px;padding:14px;max-width:400px;width:100%}
+  .apercu img{width:100%;display:block;border:1px solid var(--ligne);margin-bottom:12px}
+  .cache{display:none !important}
+  @media (prefers-reduced-motion: reduce){ .case.anim path{transition:none} .toast{transition:none} html{scroll-behavior:auto} }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="conteneur">
+    <a class="logo" href="./" aria-label="Mes résolutions, accueil">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="2" width="24" height="24" rx="3" fill="#fdfdf8" stroke="#1f3d99" stroke-width="2.4"/><path d="M8 14.5l4 4.5 8.5-10" fill="none" stroke="#1f3d99" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Mes résolutions
+    </a>
+    <nav class="nav-liens">
+      <a class="secondaire" href="#comment">Comment ça marche</a>
+      <a class="secondaire" href="#questions">Questions</a>
+      <a class="btn" href="#cahier">Ouvrir mon cahier</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="conteneur">
+    <div>
+      <h1>Écris tes résolutions, coche-les chaque jour</h1>
+      <p>Un cahier simple pour suivre tes bonnes résolutions de l'année. Tu coches, ta série grandit, et tu vois enfin si tu tiens le rythme.</p>
+      <a class="btn grand" href="#cahier">Commencer ma liste</a>
+      <p class="sous">Gratuit, sans inscription. Ta liste reste sur ton appareil.</p>
+    </div>
+    <div class="apercu-cahier" aria-hidden="true">
+      <p class="t">Mes résolutions</p>
+      <div class="l"><span class="mini"><svg viewBox="0 0 24 24"><path d="M4 13.5l5 5.5L20.5 5"/></svg></span>Courir 3 fois par semaine</div>
+      <div class="l"><span class="mini"><svg viewBox="0 0 24 24"><path d="M4 13.5l5 5.5L20.5 5"/></svg></span>Lire 20 minutes</div>
+      <div class="l"><span class="mini"></span>Moins de réseaux sociaux</div>
+      <p class="s">Série : 12 jours</p>
+    </div>
+  </div>
+</section>
+
+<section class="bloc" id="comment" style="padding-top:20px">
+  <div class="conteneur">
+    <h2 class="titre-section">Comment ça marche</h2>
+    <ol class="etapes">
+      <li><h3>Écris tes résolutions</h3><p>Choisis-en quelques-unes et fixe un objectif : tous les jours, ou quelques fois par semaine.</p></li>
+      <li><h3>Coche chaque jour</h3><p>Une case par jour. Tu peux rattraper un oubli sur les jours passés de la semaine.</p></li>
+      <li><h3>Suis ta série</h3><p>Ta série et ton taux de réussite du mois te montrent si tu tiens. Partage ta liste en image si tu veux te motiver.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="outil" id="cahier">
+  <div class="conteneur">
+    <div class="cahier">
+      <p class="date" id="date-du-jour"></p>
+      <h2>Mes résolutions <span class="souligne" id="titre-annee">2027</span></h2>
+      <p class="compte" id="compte"></p>
+      <p class="note-prof" id="note"></p>
+
+      <h3 class="cache" id="titre-liste">À cocher aujourd'hui</h3>
+      <ul class="liste" id="liste"></ul>
+      <p class="vide" id="vide">Ta liste est vide. Écris ta première résolution juste en dessous.</p>
+
+      <div class="ajout">
+        <h3 style="margin-top:0">Nouvelle résolution</h3>
+        <label for="nom" class="cache">Ma résolution</label>
+        <input type="text" id="nom" placeholder="Lire 20 minutes par jour" maxlength="50" autocomplete="off">
+        <div class="ajout-bas">
+          <label for="frequence" class="cache">Objectif</label>
+          <select id="frequence">
+            <option value="7">tous les jours</option>
+            <option value="6">6 fois par semaine</option>
+            <option value="5">5 fois par semaine</option>
+            <option value="4">4 fois par semaine</option>
+            <option value="3" selected>3 fois par semaine</option>
+            <option value="2">2 fois par semaine</option>
+            <option value="1">1 fois par semaine</option>
+          </select>
+          <button class="btn" id="ajouter">Ajouter à la liste</button>
+        </div>
+        <p class="idees" id="idees">Pas d'idée ? </p>
+      </div>
+    </div>
+
+    <div class="sous-cahier">
+      <div class="outils">
+        <button class="btn" id="partager">Créer l'image de ma liste</button>
+        <button class="btn second" id="exporter">Sauvegarder mes données</button>
+        <button class="btn second" id="importer">Restaurer</button>
+      </div>
+    </div>
+    <input type="file" id="fichier" accept="application/json,.json" class="cache">
+    <p class="petit">Ta liste reste uniquement sur cet appareil. Fais une sauvegarde de temps en temps, surtout avant de changer de téléphone.</p>
+  </div>
+</section>
+
+<section class="bloc" id="questions">
+  <div class="conteneur">
+    <h2 class="titre-section">Questions fréquentes</h2>
+    <div class="faq-grille">
+      <div><h3>Comment tenir ses bonnes résolutions ?</h3><p>En choisir peu (2 à 4), les rendre concrètes (« marcher 20 minutes » plutôt que « bouger plus ») et les cocher chaque jour. Voir sa série grandir motive plus qu'on ne le croit.</p></div>
+      <div><h3>Ce tracker est-il gratuit ?</h3><p>Oui, gratuit et sans inscription. Tu ouvres la page et tu écris.</p></div>
+      <div><h3>Où sont stockées mes données ?</h3><p>Uniquement dans ton navigateur, sur ton appareil. Rien n'est envoyé sur un serveur.</p></div>
+      <div><h3>Et si j'oublie de cocher un jour ?</h3><p>Tu peux cocher les jours passés de la semaine en cours. Avec un objectif de quelques fois par semaine, les jours sans sont prévus.</p></div>
+      <div><h3>Quelles résolutions choisir pour 2027 ?</h3><p>Les classiques : faire du sport, lire, boire plus d'eau, moins d'écrans, mieux dormir, économiser, apprendre une langue.</p></div>
+      <div><h3>Puis-je utiliser le cahier sur mon téléphone ?</h3><p>Oui. Ouvre la page sur ton téléphone et ajoute-la à ton écran d'accueil pour la retrouver chaque jour.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="pied">
+  <div class="conteneur">
+    <div>
+      <div class="logo">Mes résolutions</div>
+      <p>Un cahier en ligne gratuit pour suivre ses bonnes résolutions jour après jour.</p>
+    </div>
+    <div>
+      <h4>Autres outils</h4>
+      <ul><li><a href="../secret-santa/">Tirage au sort Secret Santa</a></li></ul>
+    </div>
+    <div>
+      <h4>Soutenir le site</h4>
+      <ul><li><a href="https://ko-fi.com/" target="_blank" rel="noopener">Offrir un café sur Ko-fi</a></li></ul>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+<div class="apercu cache" id="apercu">
+  <div class="apercu-boite">
+    <img id="apercu-img" alt="Ma liste de résolutions">
+    <div class="outils">
+      <button class="btn" id="telecharger">Télécharger l'image</button>
+      <button class="btn second" id="partager-natif">Partager</button>
+      <button class="btn second" id="fermer-apercu">Fermer</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* Tracker de résolutions : tout est stocké dans le navigateur (localStorage). */
+const $ = (id) => document.getElementById(id);
+const CLE = "resolutions-v1";
+const JOURS = ["lun", "mar", "mer", "jeu", "ven", "sam", "dim"];
+const IDEES = [["Faire du sport", 3], ["Lire 20 minutes", 7], ["Boire 1,5 L d'eau", 7], ["Moins de réseaux sociaux", 7],
+  ["Me coucher avant minuit", 5], ["Marcher 30 minutes", 5], ["Apprendre l'anglais", 4], ["Coder un peu", 5], ["Écrire mon journal", 7]];
+const COCHE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13.5l5 5.5L20.5 5"/></svg>';
+
+let donnees = { resolutions: [] };
+let aRayer = null;
+
+// ---------- dates ----------
+const cleDate = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const aujourdhui = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
+const plusJours = (d, n) => { const r = new Date(d); r.setDate(r.getDate() + n); return r; };
+const lundiDe = (d) => { const r = new Date(d); r.setDate(r.getDate() - (r.getDay() + 6) % 7); return r; };
+
+// ---------- stockage ----------
+function sauvegarder() { try { localStorage.setItem(CLE, JSON.stringify(donnees)); } catch (e) { toast("Impossible d'enregistrer sur cet appareil"); } }
+function charger() { try { const d = JSON.parse(localStorage.getItem(CLE)); if (d && Array.isArray(d.resolutions)) donnees = d; } catch (e) {} }
+
+// ---------- calculs ----------
+function faitsSemaine(r, lundi) { let n = 0; for (let i = 0; i < 7; i++) if (r.fait[cleDate(plusJours(lundi, i))]) n++; return n; }
+function serie(r) {
+  const auj = aujourdhui();
+  if (r.cible >= 7) {
+    let d = r.fait[cleDate(auj)] ? auj : plusJours(auj, -1), n = 0;
+    while (r.fait[cleDate(d)]) { n++; d = plusJours(d, -1); }
+    return { n, unite: n > 1 ? "jours" : "jour" };
+  }
+  let lundi = lundiDe(auj), n = 0;
+  if (faitsSemaine(r, lundi) >= r.cible) n++;
+  lundi = plusJours(lundi, -7);
+  while (faitsSemaine(r, lundi) >= r.cible) { n++; lundi = plusJours(lundi, -7); }
+  return { n, unite: n > 1 ? "semaines" : "semaine" };
+}
+function reussiteMois() {
+  const auj = aujourdhui(), debutMois = new Date(auj.getFullYear(), auj.getMonth(), 1);
+  let attendu = 0, fait = 0;
+  donnees.resolutions.forEach(r => {
+    const cree = new Date(r.cree + "T00:00:00"), debut = cree > debutMois ? cree : debutMois;
+    const nb = Math.round((auj - debut) / 86400000) + 1;
+    if (nb <= 0) return;
+    attendu += nb * r.cible / 7;
+    for (let i = 0; i < nb; i++) if (r.fait[cleDate(plusJours(debut, i))]) fait++;
+  });
+  return attendu ? Math.min(100, Math.round(fait / attendu * 100)) : 0;
+}
+function anneeVisee() { const a = aujourdhui(); return a.getMonth() === 11 ? a.getFullYear() + 1 : a.getFullYear(); }
+
+// ---------- affichage ----------
+function afficherEntete() {
+  const auj = aujourdhui();
+  let date = auj.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
+  date = date.replace(/^(\p{L}+) 1 /u, "$1 1er ");
+  $("date-du-jour").textContent = date.charAt(0).toUpperCase() + date.slice(1);
+  const annee = anneeVisee();
+  $("titre-annee").textContent = annee;
+  const debut = new Date(annee, 0, 1), fin = new Date(annee + 1, 0, 1);
+  if (auj < debut) {
+    const j = Math.round((debut - auj) / 86400000);
+    $("compte").textContent = j === 1 ? "Dernier jour avant " + annee + "." : "Encore " + j + " jours avant " + annee + ". Le bon moment pour préparer ta liste.";
+  } else {
+    const total = Math.round((fin - debut) / 86400000), jour = Math.round((auj - debut) / 86400000) + 1;
+    $("compte").textContent = "Jour " + jour + " sur " + total + ".";
+  }
+  const n = donnees.resolutions.length;
+  if (!n) { $("note").textContent = ""; return; }
+  const faits = donnees.resolutions.filter(r => r.fait[cleDate(auj)]).length;
+  let note = faits === n ? "Tout est coché aujourd'hui, bravo !" : "Aujourd'hui : " + faits + " sur " + n + ".";
+  note += " Ce mois-ci : " + reussiteMois() + " %.";
+  $("note").textContent = note;
+}
+
+function caseCoche(cochee, label, auClic) {
+  const b = document.createElement("button");
+  b.className = "case" + (cochee ? " cochee" : "");
+  b.innerHTML = COCHE;
+  b.setAttribute("aria-pressed", cochee ? "true" : "false");
+  b.setAttribute("aria-label", label);
+  b.onclick = () => { b.classList.add("anim"); auClic(); };
+  return b;
+}
+
+function afficherListe() {
+  const ul = $("liste"); ul.innerHTML = "";
+  const n = donnees.resolutions.length;
+  $("vide").classList.toggle("cache", n > 0);
+  $("titre-liste").classList.toggle("cache", n === 0);
+  const auj = aujourdhui(), cleAuj = cleDate(auj), lundi = lundiDe(auj);
+
+  donnees.resolutions.forEach(r => {
+    const li = document.createElement("li"); li.className = "res";
+
+    const ligne = document.createElement("div"); ligne.className = "res-ligne";
+    const nom = document.createElement("span"); nom.className = "res-nom"; nom.textContent = r.nom;
+    ligne.append(nom, caseCoche(!!r.fait[cleAuj], "Cocher « " + r.nom + " » pour aujourd'hui", () => basculer(r.id, cleAuj)));
+
+    const semaine = document.createElement("div"); semaine.className = "semaine";
+    for (let i = 0; i < 7; i++) {
+      const d = plusJours(lundi, i), cle = cleDate(d);
+      const col = document.createElement("div"); col.className = "jour" + (cle === cleAuj ? " auj" : "");
+      const lab = document.createElement("small"); lab.textContent = JOURS[i];
+      const c = caseCoche(!!r.fait[cle], r.nom + ", " + d.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric" }), () => basculer(r.id, cle));
+      if (d > auj) c.disabled = true;
+      col.append(lab, c); semaine.appendChild(col);
+    }
+
+    const info = document.createElement("p"); info.className = "res-info";
+    const s = serie(r);
+    const sp = document.createElement("span"); sp.className = "serie";
+    sp.textContent = s.n ? "Série : " + s.n + " " + s.unite : (r.cible >= 7 ? "Pas encore de série" : "Objectif pas encore atteint cette semaine");
+    const obj = document.createElement("span");
+    obj.textContent = r.cible >= 7 ? "tous les jours" : faitsSemaine(r, lundi) + " sur " + r.cible + " cette semaine";
+    const rayer = document.createElement("button");
+    rayer.className = "rayer" + (aRayer === r.id ? " confirmer" : "");
+    rayer.textContent = aRayer === r.id ? "Confirmer la suppression" : "Supprimer";
+    rayer.onclick = () => supprimer(r.id);
+    info.append(sp, obj, rayer);
+
+    li.append(ligne, semaine, info); ul.appendChild(li);
+  });
+}
+function tout() { afficherEntete(); afficherListe(); }
+
+function afficherIdees() {
+  const p = $("idees");
+  IDEES.forEach(([nom, cible], i) => {
+    const b = document.createElement("button"); b.textContent = nom;
+    b.onclick = () => { $("nom").value = nom; $("frequence").value = String(cible); $("nom").focus(); };
+    p.appendChild(b);
+    if (i < IDEES.length - 1) p.appendChild(document.createTextNode(", "));
+  });
+  p.appendChild(document.createTextNode("."));
+}
+
+// ---------- actions ----------
+function ajouter() {
+  const nom = $("nom").value.trim().replace(/\s+/g, " ");
+  if (!nom) { $("nom").focus(); return toast("Écris d'abord ta résolution"); }
+  if (donnees.resolutions.length >= 15) return toast("15 résolutions maximum : mieux vaut peu mais bien");
+  donnees.resolutions.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), nom,
+    cible: Math.min(7, Math.max(1, parseInt($("frequence").value, 10) || 7)), cree: cleDate(aujourdhui()), fait: {} });
+  $("nom").value = "";
+  sauvegarder(); tout(); toast("Ajoutée à la liste");
+}
+function basculer(id, cle) {
+  const r = donnees.resolutions.find(x => x.id === id); if (!r) return;
+  const avant = serie(r).n;
+  if (r.fait[cle]) delete r.fait[cle]; else r.fait[cle] = true;
+  sauvegarder();
+  // on laisse la coche se dessiner avant de redessiner la liste
+  setTimeout(() => {
+    tout();
+    const apres = serie(r).n;
+    if (r.fait[cle] && apres > avant && [3, 7, 14, 30, 50, 100].includes(apres)) toast("Série de " + apres + " " + serie(r).unite + " !");
+  }, 360);
+}
+function supprimer(id) {
+  if (aRayer !== id) {
+    aRayer = id; afficherListe();
+    setTimeout(() => { if (aRayer === id) { aRayer = null; afficherListe(); } }, 4000);
+    return;
+  }
+  donnees.resolutions = donnees.resolutions.filter(r => r.id !== id);
+  aRayer = null; sauvegarder(); tout();
+}
+
+// ---------- sauvegarde fichier ----------
+function exporter() {
+  const blob = new Blob([JSON.stringify(donnees, null, 2)], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+  a.download = "mes-resolutions-" + cleDate(aujourdhui()) + ".json";
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  toast("Sauvegarde téléchargée");
+}
+function importer(f) {
+  const l = new FileReader();
+  l.onload = () => {
+    try {
+      const d = JSON.parse(l.result);
+      if (!d || !Array.isArray(d.resolutions)) throw 0;
+      d.resolutions = d.resolutions.filter(r => r && typeof r.nom === "string").map(r => ({
+        id: String(r.id || Math.random().toString(36).slice(2)), nom: String(r.nom).slice(0, 50),
+        cible: Math.min(7, Math.max(1, parseInt(r.cible, 10) || 7)),
+        cree: /^\d{4}-\d{2}-\d{2}$/.test(r.cree) ? r.cree : cleDate(aujourdhui()),
+        fait: (r.fait && typeof r.fait === "object") ? r.fait : {} }));
+      donnees = d; sauvegarder(); tout(); toast("Sauvegarde restaurée");
+    } catch (e) { toast("Ce fichier n'est pas une sauvegarde de ce site"); }
+  };
+  l.readAsText(f);
+}
+
+// ---------- image à partager : une page de cahier ----------
+let imageBlob = null;
+async function creerImage() {
+  if (!donnees.resolutions.length) return toast("Ajoute d'abord une résolution");
+  try { await Promise.all([document.fonts.load("800 80px 'Public Sans'"), document.fonts.load("600 48px 'Public Sans'")]); } catch (e) {}
+  const W = 1080, H = 1350, P = 40, M = 170;
+  const c = document.createElement("canvas"); c.width = W; c.height = H;
+  const x = c.getContext("2d");
+  x.fillStyle = "#fdfdf8"; x.fillRect(0, 0, W, H);
+  for (let y = 0; y < H; y += P / 4) { x.fillStyle = y % P === 0 ? "#9dbbe3" : "#d6e2f3"; x.fillRect(0, y, W, y % P === 0 ? 2 : 1); }
+  for (let X = M; X < W; X += P) { x.fillStyle = "#d6e2f3"; x.fillRect(X, 0, 1, H); }
+  x.fillStyle = "#e0676a"; x.fillRect(M - 2, 0, 3, H);
+
+  const main = "'Public Sans', system-ui, sans-serif";
+  const annee = String(anneeVisee());
+  x.fillStyle = "#1f3d99"; x.textBaseline = "alphabetic";
+  x.font = "800 80px " + main;
+  x.fillText("Mes résolutions", M + 40, P * 5 - 8);
+  const lt = x.measureText("Mes résolutions ").width;
+  const la = x.measureText(annee).width;
+  x.fillStyle = "rgba(255,235,59,.6)"; x.fillRect(M + 40 + lt - 6, P * 5 - 40, la + 12, 34);
+  x.fillStyle = "#1f3d99"; x.fillText(annee, M + 40 + lt, P * 5 - 8);
+
+  const liste = donnees.resolutions.slice(0, 10);
+  x.font = "600 46px " + main;
+  liste.forEach((r, i) => {
+    const y = P * (8 + i * 2) - 8;
+    // case dessinée
+    x.strokeStyle = "#1f3d99"; x.lineWidth = 5; x.lineJoin = "round";
+    x.beginPath(); x.moveTo(M + 42, y - 44); x.lineTo(M + 90, y - 46); x.lineTo(M + 92, y + 2); x.lineTo(M + 40, y + 4); x.closePath(); x.stroke();
+    let nom = r.nom;
+    while (x.measureText(nom).width > W - M - 180 && nom.length > 3) nom = nom.slice(0, -2);
+    if (nom !== r.nom) nom = nom.trim() + "…";
+    x.fillStyle = "#1f3d99"; x.fillText(nom, M + 120, y);
+  });
+  x.font = "400 30px " + main; x.fillStyle = "#6b6f7a";
+  x.fillText(location.host + location.pathname.replace(/index\.html$/, ""), M + 40, H - P - 8);
+
+  const url = c.toDataURL("image/png");
+  $("apercu-img").src = url; $("apercu").classList.remove("cache");
+  c.toBlob(b => { imageBlob = b; });
+  $("telecharger").onclick = () => { const a = document.createElement("a"); a.href = url; a.download = "mes-resolutions-" + annee + ".png"; document.body.appendChild(a); a.click(); a.remove(); };
+  $("partager-natif").classList.toggle("cache", !navigator.canShare);
+}
+async function partagerNatif() {
+  if (!imageBlob) return;
+  const f = new File([imageBlob], "mes-resolutions.png", { type: "image/png" });
+  if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], text: "Mes résolutions : " + location.href }); } catch (e) {} }
+  else toast("Partage indisponible ici, télécharge l'image");
+}
+
+let tt;
+function toast(m) { const t = $("toast"); t.textContent = m; t.classList.add("visible"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("visible"), 2200); }
+
+// ---------- démarrage ----------
+charger(); afficherIdees(); tout();
+$("ajouter").onclick = ajouter;
+$("nom").addEventListener("keydown", e => { if (e.key === "Enter") ajouter(); });
+$("exporter").onclick = exporter;
+$("importer").onclick = () => $("fichier").click();
+$("fichier").onchange = (e) => { if (e.target.files[0]) importer(e.target.files[0]); e.target.value = ""; };
+$("partager").onclick = creerImage;
+$("partager-natif").onclick = partagerNatif;
+$("fermer-apercu").onclick = () => $("apercu").classList.add("cache");
+$("apercu").onclick = (e) => { if (e.target.id === "apercu") $("apercu").classList.add("cache"); };
+let jourCourant = cleDate(aujourdhui());
+setInterval(() => { const k = cleDate(aujourdhui()); if (k !== jourCourant) { jourCourant = k; tout(); } }, 60000);
+</script>
+</body>
+</html>
